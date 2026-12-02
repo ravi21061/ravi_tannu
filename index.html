@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ravi &amp; Tannu · Engagement Invitation</title>
+  <meta name="description" content="You are cordially invited to the engagement ceremony of Ravi Ranjan & Tannu Kumari · Friday, 11 December 2026, 1:00 PM · Radha Krishna Utsav Hall, Patna.">
+  <meta name="theme-color" content="#3d0a12">
+
+  <!-- WhatsApp / social share preview (after hosting, use the full URL: https://your-site/assets/og-image.jpg) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ravi & Tannu · Engagement Invitation 💍">
+  <meta property="og:description" content="Friday, 11 December 2026 · 1:00 PM · Radha Krishna Utsav Hall, Patna. Aapka hardik swagat hai!">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body class="locked">
+
+  <!-- Shared SVG definitions -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fbecc4"/>
+        <stop offset=".45" stop-color="#d4a24c"/>
+        <stop offset="1" stop-color="#a8782a"/>
+      </linearGradient>
+      <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff7d1"/>
+        <stop offset=".45" stop-color="#fbbf24"/>
+        <stop offset="1" stop-color="#ea580c"/>
+      </linearGradient>
+      <linearGradient id="diyaG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e8a54b"/>
+        <stop offset="1" stop-color="#8a3a12"/>
+      </linearGradient>
+      <g id="mg">
+        <circle r="12" fill="#f59e0b"/>
+        <circle r="12" fill="none" stroke="#ea580c" stroke-width="3.2" stroke-dasharray="2.4 1.8"/>
+        <circle r="8" fill="#fbbf24"/>
+        <circle r="8" fill="none" stroke="#f97316" stroke-width="2.6" stroke-dasharray="2 1.5"/>
+        <circle r="3.6" fill="#c2410c"/>
+      </g>
+      <g id="mg2">
+        <circle r="12" fill="#fcd34d"/>
+        <circle r="12" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-dasharray="2.4 1.8"/>
+        <circle r="8" fill="#fde68a"/>
+        <circle r="8" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-dasharray="2 1.5"/>
+        <circle r="3.6" fill="#d97706"/>
+      </g>
+      <g id="leaf">
+        <path d="M0 0C7 7 8 17 0 27C-8 17-7 7 0 0Z" fill="#3f7d3a"/>
+        <path d="M0 2V25" stroke="#2c5a28" stroke-width="1"/>
+      </g>
+      <g id="bell">
+        <path d="M-4.5 0h9l2.2 9h-13.4z" fill="#d4a24c"/>
+        <circle cy="11" r="2" fill="#a8782a"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Falling petals + sparkles -->
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- Loader -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-mandala" data-mandala="draw"></div>
+      <p class="loader-txt">शुभ आरंभ…</p>
+      <p class="loader-pct" id="loaderPct">0%</p>
+    </div>
+  </div>
+
+  <!-- Opening gate -->
+  <div id="gate" role="button" tabindex="0" aria-label="Tap to open the invitation">
+    <div class="gate-light"></div>
+    <div class="gate-flash"></div>
+    <div class="door l"><div class="door-mandala" data-mandala></div><span class="door-knob"></span></div>
+    <div class="door r"><div class="door-mandala" data-mandala></div><span class="door-knob"></span></div>
+    <div class="gate-ui">
+      <div class="gate-top">
+        <p class="hi">॥ श्री गणेशाय नमः ॥</p>
+        <p class="gate-kicker">You are invited to</p>
+        <p class="gate-title">The Engagement of</p>
+        <p class="gate-names">Ravi <span>&amp;</span> Tannu</p>
+      </div>
+      <div class="gate-seal"><span>R<em>&amp;</em>T</span></div>
+      <div class="gate-hint">
+        <span class="tap-dot"></span>
+        <p>Tap to Open</p>
+        <p class="hi">खोलने के लिए स्पर्श करें</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section id="home" class="section dark hero" data-label="Home">
+      <div class="toran" id="toran"></div>
+      <div class="hero-glow" id="heroGlow"></div>
+      <div class="bg-mandala hero-mandala" id="heroMandala" data-mandala></div>
+      <div class="hero-fx" id="heroFx" aria-hidden="true"></div>
+      <div class="container hero-inner" id="heroInner">
+        <div class="hero-layer" id="heroLayer">
+          <p class="h-in hi hero-ganesh" style="--d:.2s">॥ श्री गणेशाय नमः ॥</p>
+          <p class="h-in hero-kicker" style="--d:.5s">Together with their families</p>
+          <h1 class="names">
+            <span class="name split" data-base="800">Ravi</span>
+            <span class="hero-rings" aria-hidden="true">
+              <svg viewBox="0 0 120 84">
+                <g class="ring-l">
+                  <circle cx="46" cy="52" r="24" fill="none" stroke="url(#goldG)" stroke-width="5"/>
+                  <path d="M40 24l6-8 6 8-6 7z" fill="#fffaf0" stroke="#d4a24c" stroke-width="1.2"/>
+                </g>
+                <g class="ring-r">
+                  <circle cx="74" cy="52" r="24" fill="none" stroke="url(#goldG)" stroke-width="5"/>
+                  <path d="M68 24l6-8 6 8-6 7z" fill="#fffaf0" stroke="#d4a24c" stroke-width="1.2"/>
+                </g>
+                <path class="spark" d="M60 6l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff7d6"/>
+              </svg>
+            </span>
+            <span class="name split" data-base="1500">Tannu</span>
+          </h1>
+          <p class="h-in hero-sub" style="--d:2.2s"><span class="hi">सगाई समारोह</span> <i>·</i> Engagement Ceremony</p>
+          <div class="h-in date-strip" style="--d:2.5s">
+            <span>Friday</span><b>11 · 12 · 2026</b><span>1:00 PM</span>
+          </div>
+          <a href="#blessing" class="scroll-hint h-in" style="--d:3s" data-scroll><span class="mouse"></span>Scroll</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING -->
+    <section id="blessing" class="section light framed center" data-label="Blessing">
+      <div class="bg-mandala" data-mandala></div>
+      <div class="container">
+        <div class="om-wrap rv zoom"><div data-mandala="lite"></div><span class="om">ॐ</span></div>
+        <p class="eyebrow rv">॥ श्री गणेशाय नमः ॥</p>
+        <blockquote class="shloka">
+          <span class="rv" style="--d:150ms">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।</span>
+          <span class="rv" style="--d:350ms">निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</span>
+        </blockquote>
+        <div class="divider rv"></div>
+        <p class="shloka-en words">O Lord Ganesha, of curved trunk and mighty form, radiant as a million suns, remove every obstacle from all our endeavours, always.</p>
+      </div>
+    </section>
+
+    <!-- 3. WELCOME NOTE -->
+    <section id="welcome" class="section cream center" data-label="Welcome">
+      <div class="container">
+        <p class="eyebrow rv">शुभ संदेश</p>
+        <h2 class="title rv" style="--d:100ms">A Warm Welcome</h2>
+        <div class="divider rv"></div>
+        <div class="letter rv unfold">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <p class="letter-hi words" style="--d0:500ms">आदरणीय स्वजन,<br>ईश्वर की असीम कृपा और बड़ों के आशीर्वाद से हमारे परिवार में एक नया, पावन रिश्ता जुड़ने जा रहा है। इस शुभ अवसर पर आपकी उपस्थिति और आशीर्वाद हमारे लिए अनमोल होंगे। कृपया पधारकर इस मंगल क्षण को और भी यादगार बनाएँ।</p>
+          <p class="letter-en words" style="--d0:300ms">With the grace of God and the blessings of our elders, two hearts and two families are coming together. Your presence and blessings would make this beautiful beginning truly complete.</p>
+          <p class="sign rv ink" style="--d:300ms">With love &amp; respect</p>
+          <p class="sign-sub rv hi" style="--d:500ms">— दोनों परिवारों की ओर से सादर आमंत्रण</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FAMILIES -->
+    <section id="family" class="section dark center" data-label="Families">
+      <div class="bg-mandala" data-mandala></div>
+      <div class="container">
+        <p class="eyebrow rv">दो परिवार, एक बंधन</p>
+        <h2 class="title rv" style="--d:100ms">The Couple</h2>
+        <div class="divider rv"></div>
+        <div class="family-grid">
+          <div class="rv left">
+            <article class="person" data-tilt>
+              <div class="avatar"><div data-mandala="lite"></div><span>R</span></div>
+              <p class="role"><span class="hi">दूल्हा</span> · The Groom</p>
+              <h3 class="pname">Ravi Ranjan</h3>
+              <p class="rel">Son of</p>
+              <p class="parents">Shri Mahendra Singh<br>&amp; Smt. Anita Devi</p>
+            </article>
+          </div>
+          <div class="family-join rv zoom" style="--d:250ms" aria-hidden="true">
+            <svg viewBox="0 0 120 84" class="join-rings">
+              <circle class="jr jr-l" pathLength="1" cx="46" cy="50" r="24" fill="none" stroke="url(#goldG)" stroke-width="5"/>
+              <circle class="jr jr-r" pathLength="1" cx="74" cy="50" r="24" fill="none" stroke="url(#goldG)" stroke-width="5"/>
+              <path class="jg" d="M40 22l6-8 6 8-6 7z" fill="#fffaf0" stroke="#d4a24c" stroke-width="1.2"/>
+              <path class="jg" d="M68 22l6-8 6 8-6 7z" fill="#fffaf0" stroke="#d4a24c" stroke-width="1.2"/>
+            </svg>
+            <span class="join-heart">❤</span>
+          </div>
+          <div class="rv right" style="--d:150ms">
+            <article class="person" data-tilt>
+              <div class="avatar"><div data-mandala="lite"></div><span>T</span></div>
+              <p class="role"><span class="hi">दुल्हन</span> · The Bride</p>
+              <h3 class="pname">Tannu Kumari</h3>
+              <p class="rel">Daughter of</p>
+              <p class="parents">Shri Ajay Ram<br>&amp; Smt. Renu Devi</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SAVE THE DATE -->
+    <section id="date" class="section light framed center" data-label="Save the Date">
+      <div class="container">
+        <p class="eyebrow rv">शुभ तिथि</p>
+        <h2 class="title rv" style="--d:100ms">Save the Date</h2>
+        <div class="divider rv"></div>
+
+        <div class="rv zoom">
+          <div class="reveal-card" id="revealCard" data-tilt>
+            <div class="rc-content">
+              <p class="rc-kicker">We're getting engaged!</p>
+              <p class="rc-day">Friday · <span class="hi">शुक्रवार</span></p>
+              <div class="rc-date">
+                <span class="rc-month">December</span>
+                <span class="rc-num" id="rcNum">11</span>
+                <span class="rc-year">2026</span>
+              </div>
+              <p class="rc-time">1:00 PM onwards · <span class="hi">दोपहर 1 बजे से</span></p>
+              <p class="rc-place">Radha Krishna Utsav Hall, Patna</p>
+            </div>
+            <div class="rc-flash"></div>
+            <div class="rc-cover top">
+              <p class="rc-cover-txt">A little surprise<span class="hi">एक छोटा सा सरप्राइज़</span></p>
+            </div>
+            <div class="rc-cover bottom">
+              <p class="rc-cover-txt">Tap or pull the seal down<span class="hi">मुहर खोलें</span></p>
+              <span class="pull-arrow" aria-hidden="true"></span>
+            </div>
+            <button class="seal" id="seal" type="button" aria-label="Open the seal to reveal the date">
+              <span class="half a"><i>R&amp;T</i></span>
+              <span class="half b"><i>R&amp;T</i></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="countdown" id="countdown">
+          <div class="cd-unit rv" style="--d:0ms" data-u="d"><span class="num">00</span><span class="lbl">Days<small class="hi">दिन</small></span><i class="bar"></i></div>
+          <div class="cd-unit rv" style="--d:110ms" data-u="h"><span class="num">00</span><span class="lbl">Hours<small class="hi">घंटे</small></span><i class="bar"></i></div>
+          <div class="cd-unit rv" style="--d:220ms" data-u="m"><span class="num">00</span><span class="lbl">Minutes<small class="hi">मिनट</small></span><i class="bar"></i></div>
+          <div class="cd-unit rv" style="--d:330ms" data-u="s"><span class="num">00</span><span class="lbl">Seconds<small class="hi">सेकंड</small></span><i class="bar"></i></div>
+        </div>
+        <p class="cd-msg" id="cdMsg" hidden></p>
+
+        <div class="btn-row rv">
+          <a class="btn" id="gcal" href="#" target="_blank" rel="noopener" data-fx="bounce">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v4M10 15h4"/></svg>
+            <span>Google Calendar</span>
+          </a>
+          <button class="btn ghost" id="icsBtn" type="button" data-fx="down">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            <span>Apple / Outlook</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EVENT & VENUE -->
+    <section id="venue" class="section cream center" data-label="Venue">
+      <div class="container">
+        <p class="eyebrow rv">कार्यक्रम एवं स्थान</p>
+        <h2 class="title rv" style="--d:100ms">Event &amp; Venue</h2>
+        <div class="divider rv"></div>
+
+        <div class="info-grid">
+          <div class="rv" style="--d:0ms">
+            <article class="tile" data-tilt>
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div>
+              <p class="tile-lbl">Date · <span class="hi">तिथि</span></p>
+              <p class="tile-val">Friday, 11 December 2026</p>
+              <p class="tile-sub hi">शुक्रवार, 11 दिसंबर 2026</p>
+            </article>
+          </div>
+          <div class="rv" style="--d:150ms">
+            <article class="tile" data-tilt>
+              <div class="ico ico-clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="hand-h" d="M12 12V8"/><path class="hand-m" d="M12 12l3.5 2"/></svg></div>
+              <p class="tile-lbl">Time · <span class="hi">समय</span></p>
+              <p class="tile-val">1:00 PM onwards</p>
+              <p class="tile-sub hi">दोपहर 1 बजे से</p>
+            </article>
+          </div>
+          <div class="rv" style="--d:300ms">
+            <article class="tile" data-tilt>
+              <div class="ico ico-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></div>
+              <p class="tile-lbl">Venue · <span class="hi">स्थान</span></p>
+              <p class="tile-val">Radha Krishna Utsav Hall</p>
+              <p class="tile-sub">Near Pillar No. 32, New Etwarpur, Patna – 804453</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <div class="map-pin" aria-hidden="true">
+            <svg viewBox="0 0 40 52"><path d="M20 50S4 32 4 20a16 16 0 0 1 32 0c0 12-16 30-16 30z" fill="url(#goldG)" stroke="#7a1426" stroke-width="2"/><circle cx="20" cy="20" r="6.5" fill="#7a1426"/></svg>
+            <span class="pin-shadow"></span>
+          </div>
+          <div class="map-frame rv">
+            <iframe id="mapFrame" title="Map: Radha Krishna Utsav Hall, Patna" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="btn-row rv">
+          <a class="btn" id="directions" href="#" target="_blank" rel="noopener" data-fx="fly">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+            <span>Get Directions</span>
+          </a>
+          <button class="btn ghost" id="copyAddr" type="button" data-fx="bounce">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+            <span>Copy Address</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section id="contact" class="section light framed center" data-label="Contact">
+      <div class="container">
+        <p class="eyebrow rv">सहायता एवं मार्गदर्शन</p>
+        <h2 class="title rv" style="--d:100ms">Helpdesk &amp; Route Guide</h2>
+        <div class="divider rv"></div>
+        <p class="lead words">Need help finding the venue, or have a question? Call or message us anytime.</p>
+        <div class="contact-grid" id="contactGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. CLOSING -->
+    <section id="closing" class="section dark center closing" data-label="Thank You">
+      <div class="bg-mandala" data-mandala></div>
+      <div class="container">
+        <div class="monogram rv zoom" id="monogram" role="button" tabindex="0" aria-label="Send love">
+          <div class="monogram-spin"><div data-mandala="view"></div></div>
+          <span>R<em>&amp;</em>T</span>
+        </div>
+        <p class="closing-hi hi rv">आपकी उपस्थिति ही हमारा उपहार है</p>
+        <p class="closing-en words" style="--d0:150ms">Your presence is the most precious gift</p>
+        <h2 class="closing-names rv" style="--d:240ms"><span class="shine-text">Ravi &amp; Tannu</span></h2>
+        <p class="closing-date rv" style="--d:340ms">11 · 12 · 2026 &nbsp;·&nbsp; Patna</p>
+        <div class="diyas rv" id="diyas" style="--d:300ms">
+          <button class="diya" type="button" aria-label="Diya"></button>
+          <button class="diya" type="button" aria-label="Diya"></button>
+          <button class="diya big" type="button" aria-label="Diya"></button>
+          <button class="diya" type="button" aria-label="Diya"></button>
+          <button class="diya" type="button" aria-label="Diya"></button>
+        </div>
+        <p class="closing-family rv" style="--d:500ms">With warm regards, the families of<br><b>Shri Mahendra Singh</b> &amp; <b>Shri Ajay Ram</b></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with <span class="beat">❤</span> for Ravi &amp; Tannu · <span class="hi">शुभ मंगल की ओर पहला कदम</span></p>
+  </footer>
+
+  <!-- Floating controls -->
+  <nav class="dots" id="dots" aria-label="Sections"></nav>
+  <div class="fabs">
+    <button class="fab fab-top" id="topBtn" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+    <button class="fab" id="shareBtn" type="button" aria-label="Share invitation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+    </button>
+    <button class="fab fab-music" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">
+      <svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <span class="music-tip" id="musicTip" aria-hidden="true">Music on · tap to pause</span>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>
